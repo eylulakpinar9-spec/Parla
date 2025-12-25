@@ -1,0 +1,21 @@
+@model IEnumerable<Pasla.Models.Notification>
+
+@{
+    ViewBag.Title = "My Notifications";
+}
+
+<h2 class="mb-4">Notifications</h2>
+
+<div class="list-group">
+    @foreach (var item in Model)
+    {
+        <div class="list-group-item list-group-item-action flex-column align-items-start @(item.IsRead ? "" : "list-group-item-light fw-bold")">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Notification</h5>
+                <small class="text-muted">@item.NotificationDate.ToString("yyyy-MM-dd HH:mm")</small>
+            </div>
+            <p class="mb-1">@item.Message</p>
+        </div>
+    }
+    @if (!Model.Any()) { <div class="alert alert-info">No notifications found.</div> }
+</div>

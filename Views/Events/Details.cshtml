@@ -1,0 +1,61 @@
+@model Pasla.Models.Event
+
+@{
+    ViewBag.Title = "Event Details - " + Model.Title;
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Event Detail</h3>
+            </div>
+            <div class="card-body p-5">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="fw-bold text-muted">Event Name</label>
+                        <h4>@Model.Title</h4>
+                    </div>
+                     <div class="col-md-6 text-end">
+                        <label class="fw-bold text-muted">Quantity</label>
+                        <h4>@(Model.TicketCapacity - Model.SoldTicketCount) / @Model.TicketCapacity</h4>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="fw-bold text-muted">Category</label>
+                        <p class="fs-5">@Model.Category</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <label class="fw-bold text-muted">Price</label>
+                        <h3 class="text-success">₺@Model.Price.ToString("N2")</h3>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Location</label>
+                    <p class="fs-5"><i class="fa-solid fa-map-marker-alt text-danger"></i> @(Model.Venue != null ? Model.Venue.VenueName + ", " + Model.Venue.City : "TBA")</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Organizer</label>
+                    <p class="fs-5"><i class="fa-solid fa-user-tie text-info"></i> @(Model.Organizer != null ? Model.Organizer.Name : "Pasla Organizer")</p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="fw-bold text-muted">Date</label>
+                    <p class="fs-5"><i class="fa-solid fa-calendar-alt text-primary"></i> @Model.EventDate.ToString("dd MMMM yyyy, HH:mm")</p>
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end">
+                    <a href="@Url.Action("Payment", "Events", new { id = Model.EventID })" class="btn btn-primary btn-lg px-5">
+                        <i class="fa-solid fa-ticket"></i> Buy Ticket
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

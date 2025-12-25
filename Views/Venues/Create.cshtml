@@ -1,0 +1,53 @@
+@model Pasla.Models.Venue
+
+@{
+    ViewBag.Title = "Add New Venue";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="card-title mb-4">Add New Venue</h3>
+
+                @using (Html.BeginForm()) 
+                {
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Venue Name</label>
+                            @Html.EditorFor(model => model.VenueName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.VenueName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">City</label>
+                            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            @Html.TextAreaFor(model => model.AddressLine, new { @class = "form-control", rows = 2 })
+                            @Html.ValidationMessageFor(model => model.AddressLine, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Max Capacity</label>
+                            @Html.EditorFor(model => model.MaxCapacity, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1" } })
+                            @Html.ValidationMessageFor(model => model.MaxCapacity, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Venue</button>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary ms-2">Cancel</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

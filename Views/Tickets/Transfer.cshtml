@@ -1,0 +1,43 @@
+@model Pasla.Models.Ticket
+@{
+    ViewBag.Title = "Transfer Ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 mt-4">
+            <h3 class="mb-4">Transfer Page</h3>
+
+            @using (Html.BeginForm("InitiateTransfer", "Tickets", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("ticketId", Model.TicketID)
+
+                <div class="mb-3">
+                    <label class="form-label">Sender (You)</label>
+                    <input type="text" class="form-control" value="@User.Identity.Name" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Receiver Email</label>
+                    <input type="email" name="receiverEmail" class="form-control" placeholder="Enter receiver's email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <input type="text" class="form-control" value="Pending Approval" readonly>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col">
+                        <input type="text" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" readonly>
+                        <small class="text-muted">Transfer Date</small>
+                    </div>
+                    <div class="col text-end">
+                        <button type="submit" class="btn btn-primary px-4">Transfer</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

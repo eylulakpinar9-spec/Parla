@@ -1,0 +1,43 @@
+@model Pasla.Models.Event
+@{
+    ViewBag.Title = "Secure Payment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 mt-5">
+            <h3 class="text-center mb-4">Payment Details</h3>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted">Event Name</label>
+                <input type="text" class="form-control" value="@Model.Title" readonly>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label text-muted">Payment Fee</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="text" class="form-control" value="0.00" readonly>
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="form-label text-muted">Date</label>
+                    <input type="text" class="form-control" value="@DateTime.Now.ToString("dd/MM/yyyy")" readonly>
+                </div>
+            </div>
+
+            <hr>
+
+            @using (Html.BeginForm("ConfirmPurchase", "Events", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("eventId", Model.EventID)
+                
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                    <i class="fa-solid fa-lock"></i> Confirm Purchase
+                </button>
+            }
+        </div>
+    </div>
+</div>

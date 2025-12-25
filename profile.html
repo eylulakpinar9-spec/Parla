@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Pasla Ticket System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6D28D9;
+            --secondary: #EC4899;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), #4C1D95);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .text-muted {
+            color: #b0b0b0 !important;
+        }
+
+        body.dark-mode .form-control-plaintext {
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
+                </ul>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html"><i class="fa-solid fa-user"></i>
+                            My Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="notifications.html"><i
+                                class="fa-solid fa-bell"></i></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">My Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3 row">
+                            <label class="col-sm-4 col-form-label fw-bold">User Name</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="profileName" readonly class="form-control-plaintext"
+                                    value="Unknown User">
+                            </div>
+                        </div>
+                        <div class="mb-3 row">
+                            <label class="col-sm-4 col-form-label fw-bold">User Email</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="profileEmail" readonly class="form-control-plaintext"
+                                    value="unknown@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-3 row">
+                            <label class="col-sm-4 col-form-label fw-bold">User Role</label>
+                            <div class="col-sm-8">
+                                <span id="profileRole" class="badge bg-secondary">User</span>
+                            </div>
+                        </div>
+                        <div class="mb-3 row">
+                            <label class="col-sm-4 col-form-label fw-bold">Registration Date</label>
+                            <div class="col-sm-8">
+                                <input type="text" readonly class="form-control-plaintext" value="2025-12-22">
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h4 class="mb-3 text-primary"><i class="fa-solid fa-ticket"></i> My Tickets</h4>
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs mb-3" id="ticketTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="owned-tab" data-bs-toggle="tab"
+                                    data-bs-target="#owned" type="button" role="tab">Owned</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sold-tab" data-bs-toggle="tab" data-bs-target="#sold"
+                                    type="button" role="tab">Sold</button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="ticketTabContent">
+                            <!-- Owned Tickets -->
+                            <div class="tab-pane fade show active" id="owned" role="tabpanel">
+                                <div id="ownedTicketsContainer">
+                                    <p class="text-muted fst-italic text-center py-3">You don't have any active tickets.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Sold Tickets -->
+                            <div class="tab-pane fade" id="sold" role="tabpanel">
+                                <div id="soldTicketsContainer">
+                                    <p class="text-muted fst-italic text-center py-3">You haven't sold any tickets yet.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <a href="notifications.html" class="btn btn-outline-info">View Notifications</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load Logged In User
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+        if (currentUser) {
+            document.getElementById("profileName").value = currentUser.name;
+            document.getElementById("profileEmail").value = currentUser.email;
+            const roleBadge = document.getElementById("profileRole");
+            roleBadge.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+
+            // Adjust badge color
+            if (currentUser.role === 'organizer') roleBadge.className = "badge bg-success";
+            else if (currentUser.role === 'admin') roleBadge.className = "badge bg-danger";
+            else roleBadge.className = "badge bg-secondary";
+        }
+
+        // Initialize Tickets
+        let myTickets = JSON.parse(localStorage.getItem("demoMyTickets") || "[]");
+
+        // SEED DUMMY SOLD TICKET IF NONE EXIST (For Demo UI Purpose)
+        if (!myTickets.find(t => t.status === 'Sold')) {
+            myTickets.push({
+                title: "Jazz Festival 2024",
+                date: "2024-11-20T18:00",
+                venue: "Jazz Club, Istanbul",
+                price: "200.00",
+                status: "Sold",
+                code: "SOLD-99X"
+            });
+            localStorage.setItem("demoMyTickets", JSON.stringify(myTickets));
+        }
+
+        const ownedContainer = document.getElementById("ownedTicketsContainer");
+        const soldContainer = document.getElementById("soldTicketsContainer");
+
+        // Helper function to render card
+        function createTicketCard(tkt, isSold) {
+            const dateStr = tkt.date ? new Date(tkt.date).toLocaleDateString() : "TBA";
+            const borderClass = isSold ? "border-secondary" : "border-success";
+            const badgeClass = isSold ? "bg-secondary" : "bg-success";
+            const statusText = isSold ? "Sold" : "Active";
+
+            return `
+                <div class="card mb-3 border-start border-4 ${borderClass}">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="card-title fw-bold mb-1">${tkt.title}</h5>
+                                <p class="mb-1 small text-muted"><i class="fa-solid fa-calendar"></i> ${dateStr} | <i class="fa-solid fa-map-marker-alt"></i> ${tkt.venue || 'TBA'}</p>
+                                <span class="badge ${badgeClass}">${statusText}</span>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-dark">${tkt.code}</div>
+                                <small class="text-muted">Paid: ₺${parseFloat(tkt.price || 0).toFixed(2)}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderTickets() {
+            const owned = myTickets.filter(t => t.status !== 'Sold');
+            const sold = myTickets.filter(t => t.status === 'Sold');
+
+            if (owned.length > 0) {
+                ownedContainer.innerHTML = owned.map(t => createTicketCard(t, false)).join("");
+            } else {
+                ownedContainer.innerHTML = `<p class="text-muted fst-italic text-center py-3">You don't have any active tickets.</p>`;
+            }
+            if (sold.length > 0) {
+                soldContainer.innerHTML = sold.map(t => createTicketCard(t, true)).join("");
+            } else {
+                soldContainer.innerHTML = `<p class="text-muted fst-italic text-center py-3">You haven't sold any tickets yet.</p>`;
+            }
+        }
+
+        renderTickets();
+
+        // Theme Toggle Logic
+        const toggleBtn = document.getElementById('themeToggle');
+        const icon = toggleBtn.querySelector('i');
+
+        function loadTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        loadTheme();
+    </script>
+</body>
+
+</html>

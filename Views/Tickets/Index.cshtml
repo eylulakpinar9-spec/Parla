@@ -1,0 +1,55 @@
+@model IEnumerable<Pasla.Models.Ticket>
+@{
+    ViewBag.Title = "My Tickets";
+}
+
+<h2 class="mb-4">Ticket Management</h2>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-3" id="ticketTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="owned-tab" data-bs-toggle="tab" data-bs-target="#owned" type="button">Owned Tickets</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sold-tab" data-bs-toggle="tab" data-bs-target="#sold" type="button">Sold / Transferred</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="ticketTabsContent">
+    <!-- Owned Tickets Tab -->
+    <div class="tab-pane fade show active" id="owned" role="tabpanel">
+        <div class="row">
+        @foreach (var item in Model.Where(t => t.Status == "Active"))
+        {
+            <div class="col-md-6 mb-3">
+                <div class="card p-3 d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">@item.Event.Title</h5>
+                        <small class="text-muted">Code: @item.Code</small>
+                    </div>
+                    <a href="@Url.Action("Transfer", "Tickets", new { id = item.TicketID })" class="btn btn-warning btn-sm">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i> Transfer
+                    </a>
+                </div>
+            </div>
+        }
+        @if (!Model.Any(t => t.Status == "Active")) { <p class="text-muted">No active tickets.</p> }
+        </div>
+    </div>
+
+    <!-- Sold/Transferred Tab -->
+    <div class="tab-pane fade" id="sold" role="tabpanel">
+        <div class="list-group">
+        @foreach (var item in Model.Where(t => t.Status != "Active"))
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0">@item.Event.Title</h6>
+                    <small>Status: <span class="badge bg-secondary">@item.Status</span></small>
+                </div>
+                <small class="text-muted">@item.LastModifiedAt</small>
+            </div>
+        }
+        </div>
+    </div>
+</div>

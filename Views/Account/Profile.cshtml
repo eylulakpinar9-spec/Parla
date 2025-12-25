@@ -1,0 +1,48 @@
+@model Pasla.Models.User
+
+@{
+    ViewBag.Title = "My Profile";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">My Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label fw-bold">User Name</label>
+                    <div class="col-sm-8">
+                        <input type="text" readonly class="form-control-plaintext" value="@Model.Name">
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label fw-bold">User Email</label>
+                    <div class="col-sm-8">
+                        <input type="text" readonly class="form-control-plaintext" value="@Model.Email">
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label fw-bold">User Role</label>
+                    <div class="col-sm-8">
+                        <span class="badge bg-secondary">@Model.Role</span>
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label fw-bold">Registration Date</label>
+                    <div class="col-sm-8">
+                        <input type="text" readonly class="form-control-plaintext" value="@Model.RegistrationDate.ToString("yyyy-MM-dd")">
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Index", "Tickets")" class="btn btn-outline-primary">My Tickets</a>
+                    <a href="@Url.Action("Index", "Notifications")" class="btn btn-outline-info">Notifications</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
